@@ -1,0 +1,537 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUENVIVIR</title>
+  <link rel="icon" href="img/Inicio/ICONO.png" type="image/x-icon">
+
+  <!-- Fuente moderna de Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background-color: #115f1b;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+
+    h1 {
+      color: #ef1616;
+      text-align: center;
+      margin: 20px 10px;
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 16px;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    /* Menú */
+    .menu {
+      background-color: #369718;
+      padding: 12px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .menu ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu ul li {
+      display: inline;
+      margin: 0 20px;
+    }
+
+    .menu ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .menu ul li a:hover {
+      color: #5c5cf7;
+    }
+
+    /* Banners (slide automático) */
+    .slideshow-container {
+      max-width: 50%;
+      position: relative;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .slides {
+      display: none;
+      width: 100%;
+    }
+
+    .slides.active {
+      display: block;
+      animation: fade 1s;
+    }
+
+    @keyframes fade {
+      from { opacity: 0.4 }
+      to { opacity: 1 }
+    }
+
+    /* Contenedor imágenes */
+    .gallery-container {
+      max-width: 100%;
+      margin: 30px auto;
+      position: relative;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .gallery-container img {
+      max-width: 100%;
+      width: 600px;
+      height: auto;
+      display: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      object-fit: contain;
+    }
+
+    .gallery-container img.active {
+      display: block;
+    }
+
+    /* Botones de selección */
+    .gallery-buttons {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .gallery-buttons button {
+      cursor: pointer;
+      padding: 8px 16px;  /* ancho dinámico */
+      margin: 5px;
+      border: none;
+      border-radius: 20px; /* bordes redondeados */
+      background: #666;
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .gallery-buttons button:hover {
+      background: #2482a7;
+      transform: scale(1.05);
+    }
+
+    .gallery-buttons button.active {
+      background: #6aa558;
+    }
+
+    /* Footer */
+    footer {
+      background: #6aa558;
+      color: rgb(0, 0, 0);
+      text-align: center;
+      padding: 30px 10px;
+      margin-top: 40px;
+    }
+
+    .social-icons a img {
+      margin: 0 10px;
+      transition: transform 0.3s;
+    }
+
+    .social-icons a img:hover {
+      transform: scale(1.2);
+    }
+
+    footer a {
+      color: #960000;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .menu ul li {
+        display: block;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Título -->
+  <h1></h1>
+
+  <!-- Slideshow Banners -->
+  <div class="slideshow-container" id="banner-slideshow"> 
+    <img src="img/Banner/BANNER1.jpg" class="slides active" alt="Banner 1">
+    <img src="img/Banner/BANNER2.jpg" class="slides" alt="Banner 2">
+    <img src="img/Banner/BANNER3.jpg" class="slides" alt="Banner 3">
+    <img src="img/Banner/BANNER4.jpg" class="slides" alt="Banner 4">
+  </div>
+  <!-- Menú -->
+  <div class="menu">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+       <li><a href="BUENVIVIR.html">BUENVIVIR</a></li>
+       <li><a href="imagen corporativa.HTML">Imagen Corporativa</a></li>
+       <li><a href="contenido.HTML">Contenido</a></li>
+       <li><a href="nosotros.HTML">Nosotros</a></li>
+    </ul>
+  </div>
+
+<style>
+  .gallery-container {
+    position: relative;
+    width: 800px;
+    margin: auto;
+  }
+
+  .gallery {
+    display: none;
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  input[type="radio"] {
+    display: none;
+  }
+
+  /* Mostrar el elemento activo */
+  #img1:checked ~ .gallery-container .gallery:nth-child(1),
+  #img2:checked ~ .gallery-container .gallery:nth-child(2),
+  #img3:checked ~ .gallery-container .gallery:nth-child(3),
+  #img4:checked ~ .gallery-container .gallery:nth-child(4),
+  #img5:checked ~ .gallery-container .gallery:nth-child(5),
+  #img6:checked ~ .gallery-container .gallery:nth-child(6) {
+    display: block;
+  }
+
+  /* --- Botones de navegación --- */
+  .gallery-buttons {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .gallery-buttons label {
+    margin: 0 5px;
+    background: #666;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.3s ease, transform 0.2s;
+    display: inline-block;
+  }
+
+  .gallery-buttons label:hover {
+    background: #2482a7;
+    transform: scale(1.05);
+  }
+
+  /* Botón activo */
+  #img1:checked ~ .gallery-buttons label[for="img1"],
+  #img2:checked ~ .gallery-buttons label[for="img2"],
+  #img3:checked ~ .gallery-buttons label[for="img3"],
+  #img4:checked ~ .gallery-buttons label[for="img4"],
+  #img5:checked ~ .gallery-buttons label[for="img5"],
+  #img6:checked ~ .gallery-buttons label[for="img6"] {
+    background: #6aa558;
+  }
+
+  /* Video */
+  video.gallery {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+  }
+
+  /* --- Cuestionario --- */
+  .quiz-container {
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 600px;
+    margin: 30px auto;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    color: #333;
+  }
+
+  .quiz-container h2 {
+    text-align: center;
+    color: #1b4965;
+  }
+
+  .question {
+    margin: 20px 0;
+    font-weight: 600;
+  }
+
+  .options label {
+    display: block;
+    background: white;
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .options label:hover {
+    background: #e3f2fd;
+    border-color: #0077b6;
+  }
+
+  .rating {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .rating input {
+    margin: 0 5px;
+  }
+
+  button.submit-btn {
+    display: block;
+    margin: 25px auto 0;
+    background: #0077b6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  button.submit-btn:hover {
+    background: #00b4d8;
+  }
+
+  .result {
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+    color: #2b9348;
+  }
+
+  /* --- Juego embebido --- */
+  iframe.game {
+    width: 100%;
+    height: 600px;
+    border-radius: 10px;
+    border: none;
+  }
+
+</style>
+
+<!-- Botones tipo radio -->
+<input type="radio" name="selector" id="img1" checked>
+<input type="radio" name="selector" id="img2">
+<input type="radio" name="selector" id="img3">
+<input type="radio" name="selector" id="img4">
+<input type="radio" name="selector" id="img5">
+<input type="radio" name="selector" id="img6">
+
+<!-- Contenedor de galería -->
+<div class="gallery-container">
+
+  <!-- 1️⃣ VIDEO -->
+  <video class="gallery" controls>
+    <source src="img/Contenidos/contenido 2.mp4" type="video/mp4">
+    Tu navegador no soporta la reproducción de video.
+  </video>
+
+  <!-- 2️⃣ CUESTIONARIO -->
+  <div class="gallery">
+    <div class="quiz-container">
+      <h2>Cuestionario: El Buen Vivir 🌱</h2>
+      <form id="quizForm">
+        <div class="question">
+          1️⃣ ¿Qué significa para ti el “buen vivir”?
+          <div class="options">
+            <label><input type="radio" name="q1" value="a"> Vivir con riqueza material.</label>
+            <label><input type="radio" name="q1" value="b"> Vivir en armonía con los demás y la naturaleza.</label>
+            <label><input type="radio" name="q1" value="c"> Tener éxito laboral y académico.</label>
+          </div>
+        </div>
+
+        <div class="question">
+          2️⃣ ¿Cuál de los siguientes valores crees que representa mejor el buen vivir?
+          <div class="options">
+            <label><input type="radio" name="q2" value="a"> Competencia.</label>
+            <label><input type="radio" name="q2" value="b"> Solidaridad.</label>
+            <label><input type="radio" name="q2" value="c"> Ambición.</label>
+          </div>
+        </div>
+
+        <div class="question">
+          3️⃣ ¿Cómo aplicarías el buen vivir en tu vida diaria?
+          <div class="options">
+            <label><input type="radio" name="q3" value="a"> Cuidando el medio ambiente y respetando a los demás.</label>
+            <label><input type="radio" name="q3" value="b"> Buscando solo mi bienestar personal.</label>
+            <label><input type="radio" name="q3" value="c"> Siguiendo las modas y tendencias.</label>
+          </div>
+        </div>
+
+        <div class="question">
+          4️⃣ ¿Crees que el buen vivir contribuye a una sociedad más justa?
+          <div class="options">
+            <label><input type="radio" name="q4" value="a"> Sí, totalmente.</label>
+            <label><input type="radio" name="q4" value="b"> No mucho.</label>
+            <label><input type="radio" name="q4" value="c"> No lo creo.</label>
+          </div>
+        </div>
+
+        <div class="question">
+          5️⃣ ¿En qué medida aplicarías el buen vivir en tu vida?
+          <div class="rating">
+            <label><input type="radio" name="q5" value="1"> ⭐</label>
+            <label><input type="radio" name="q5" value="2"> ⭐⭐</label>
+            <label><input type="radio" name="q5" value="3"> ⭐⭐⭐</label>
+            <label><input type="radio" name="q5" value="4"> ⭐⭐⭐⭐</label>
+            <label><input type="radio" name="q5" value="5"> ⭐⭐⭐⭐⭐</label>
+          </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="enviarQuiz()">Enviar</button>
+      </form>
+      <div id="result" class="result"></div>
+    </div>
+  </div>
+
+  <!-- 3️⃣ JUEGO ÓRBITA -->
+  <iframe class="gallery game" src="https://programacion-es.dev/orbita/"></iframe>
+
+  <!-- 4️⃣ IMAGEN 1 -->
+  <img src="img/Contenidos/Contenidos-4.jpg" class="gallery" alt="Imagen 1">
+
+  <!-- CONTENIDO 4: CRUCIGRAMA EDUCPLAY -->
+  <div class="gallery">
+    <iframe 
+      allow="fullscreen; autoplay; allow-top-navigation-by-user-activation"
+      allowfullscreen width="795" height="690" frameborder="0"
+      src="https://es.educaplay.com/juego/26655208-crucigrama_sijin_meval.html">
+    </iframe>
+  </div>
+
+
+  <!-- 6️⃣ IMAGEN 3 -->
+  <img src="img/Contenidos/tecnologica.jpg" class="gallery" alt="Imagen 2">
+</div>
+
+<!-- Botones -->
+<div class="gallery-buttons">
+  <label for="img1">Video</label>
+  <label for="img2">Cuestionario</label>
+  <label for="img3">Juego Órbita</label>
+  <label for="img4">Fraces Buenvivir</label>
+  <label for="img5">Crucigrama Buenvivir</label>
+  <label for="img6">Solucion Tecnologica</label>
+</div>
+
+<script>
+  function enviarQuiz() {
+    const form = document.getElementById('quizForm');
+    const result = document.getElementById('result');
+    let respuestas = new FormData(form);
+
+    if ([...respuestas.keys()].length < 5) {
+      result.innerHTML = "⚠️ Por favor responde todas las preguntas.";
+      result.style.color = "#d62828";
+      return;
+    }
+
+    result.innerHTML = "✅ ¡Gracias por participar! Reflexiona sobre cómo aplicar el Buen Vivir cada día.";
+    result.style.color = "#2b9348";
+  }
+</script>
+
+</body>
+</html>
+</div>
+
+
+  <!-- Script Slides -->
+  <script>
+    // Slideshow automático (banners)
+    function iniciarSlideshow(containerId, intervalo) {
+      let slideIndex = 0;
+      const slides = document.querySelectorAll(`#${containerId} .slides`);
+
+      function showSlides() {
+        slides.forEach(slide => slide.style.display = "none");
+        slideIndex++;
+        if (slideIndex > slides.length) { slideIndex = 1 }
+        slides[slideIndex - 1].style.display = "block";
+        setTimeout(showSlides, intervalo);
+      }
+
+      showSlides();
+    }
+
+    iniciarSlideshow("banner-slideshow", 3000);
+
+    // Galería manual con botones directos
+    let galleryIndex = 0;
+    const galleryImages = document.querySelectorAll(".gallery");
+    const galleryBtns = document.querySelectorAll(".gallery-buttons button");
+
+    function mostrarImagen(n) {
+      galleryImages.forEach(img => img.classList.remove("active"));
+      galleryBtns.forEach(btn => btn.classList.remove("active"));
+
+      galleryIndex = (n + galleryImages.length) % galleryImages.length;
+      galleryImages[galleryIndex].classList.add("active");
+      galleryBtns[galleryIndex].classList.add("active");
+    }
+
+    // Inicializar primer botón como activo
+    galleryBtns[0].classList.add("active");
+  </script>
+
+  <!-- Footer -->
+  <footer>
+    <p>Conoce más de nosotros... ¡Visita nuestras Redes Sociales!</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/profile.php?id=61581054275096&locale=es_LA"><img src="img/Inicio/facebook.png" width="50" height="50" alt="Facebook"></a>
+      <a href="https://www.instagram.com/buenvivir.2025/?igsh=YTd0bnMzZnBjbTk1#"><img src="img/Inicio/instagram.png" width="50" height="50" alt="Instagram"></a>
+    </div>
+    <br>
+    <p>&copy; 2025 Mi Página WEB - Sitio Web. Todos los derechos reservados. | 
+      <a href="https://www.mintic.gov.co/portal/inicio/Secciones-auxiliares/Politicas/2627:Politicas-de-Privacidad-y-Condiciones-de-Uso">Política de Privacidad</a> | 
+      <a href="https://www.sic.gov.co/politica-privacidad">Términos y Condiciones</a>
+    </p>
+  </footer>
+
+</body>
+</html>
+
